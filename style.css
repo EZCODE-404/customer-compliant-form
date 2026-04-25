@@ -1,0 +1,316 @@
+/* ============================================================
+   CUSTOMER COMPLAINT FORM — GOOGLE-INSPIRED PROFESSIONAL UI
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. GLOBAL RESET & BASE TYPOGRAPHY
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Roboto", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #202124;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px;
+}
+
+/* ------------------------------------------------------------
+   2. HEADING
+   ------------------------------------------------------------ */
+h1 {
+  font-size: 2rem;
+  font-weight: 400;
+  color: #202124;
+  margin-bottom: 24px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* ------------------------------------------------------------
+   3. FORM CARD CONTAINER
+   ------------------------------------------------------------ */
+form {
+  width: 100%;
+  max-width: 640px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.1),
+    0 1px 3px 1px rgba(60, 64, 67, 0.08);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ------------------------------------------------------------
+   4. HORIZONTAL RULE
+   ------------------------------------------------------------ */
+hr {
+  border: none;
+  border-top: 1px solid #dadce0;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------
+   5. FIELDSET STYLING
+   ------------------------------------------------------------ */
+fieldset {
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+fieldset:focus-within {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 1px #1a73e8;
+}
+
+legend {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #202124;
+  padding: 0 8px;
+  margin-left: -8px;
+}
+
+/* ------------------------------------------------------------
+   6. INPUT & LABEL STYLING
+   ------------------------------------------------------------ */
+label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #5f6368;
+  display: block;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #202124;
+  background-color: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="number"]::placeholder,
+textarea::placeholder {
+  color: #9aa0a6;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="number"]:hover,
+textarea:hover {
+  border-color: #9aa0a6;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 1px #1a73e8;
+}
+
+/* Number input spinner styling */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------
+   7. TEXTAREA SPECIFIC
+   ------------------------------------------------------------ */
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ------------------------------------------------------------
+   8. CHECKBOX & RADIO STYLING
+   ------------------------------------------------------------ */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #1a73e8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#complaints-group div,
+#solutions-group div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#complaints-group label,
+#solutions-group label {
+  margin-bottom: 0;
+  font-weight: 400;
+  color: #202124;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Inline layout for solutions radio buttons */
+#solutions-group {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+#solutions-group legend {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------
+   9. BUTTON CONTAINER & SUBMIT BUTTON
+   ------------------------------------------------------------ */
+#btn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+#submit-btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #1a73e8;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+#submit-btn:hover {
+  background-color: #1557b0;
+  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.3),
+    0 4px 8px 3px rgba(60, 64, 67, 0.15);
+}
+
+#submit-btn:active {
+  background-color: #174ea6;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3);
+}
+
+#submit-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.4);
+}
+
+/* ------------------------------------------------------------
+   10. MESSAGE BOX
+   ------------------------------------------------------------ */
+#message-box {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  min-height: 1.5em;
+}
+
+/* ------------------------------------------------------------
+   11. VALIDATION BORDER COMPATIBILITY
+       (Script.js sets border-color directly; these rules
+        ensure border-width stays consistent)
+   ------------------------------------------------------------ */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea,
+fieldset {
+  border-width: 1px;
+  border-style: solid;
+}
+
+/* Remove default fieldset border when colored by JS so only 
+   the JS color shows cleanly */
+fieldset {
+  border-color: #dadce0;
+}
+
+/* ------------------------------------------------------------
+   12. RESPONSIVE DESIGN
+   ------------------------------------------------------------ */
+@media (max-width: 640px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  h1 {
+    font-size: 1.625rem;
+  }
+
+  form {
+    padding: 24px;
+    gap: 20px;
+  }
+
+  fieldset {
+    padding: 16px;
+  }
+
+  #solutions-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  form {
+    padding: 16px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  textarea {
+    padding: 10px 12px;
+  }
+}
+
